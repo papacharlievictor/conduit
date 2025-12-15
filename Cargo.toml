@@ -1,0 +1,100 @@
+[package]
+name = "conduit"
+version = "0.1.0"
+edition = "2021"
+authors = ["Conduit Contributors"]
+description = "A fast, resilient API middleware platform. High-performance reverse proxy and API gateway for authentication, rate limiting, and request validation."
+repository = "https://github.com/papacharlievictor/conduit"
+keywords = ["api", "gateway", "proxy", "middleware", "rate-limiting"]
+categories = ["web-programming", "network-programming"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP server and client
+hyper = { version = "1.1", features = ["full", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["full", "http1", "http2"] }
+http-body-util = "0.1"
+tower = { version = "0.4", features = ["full"] }
+tower-http = { version = "0.5", features = ["cors", "compression-gzip", "compression-deflate", "trace", "request-id"] }
+
+# HTTP client for proxying
+reqwest = { version = "0.11", features = ["json", "gzip", "deflate"] }
+
+# TLS support
+tokio-rustls = "0.25"
+rustls = "0.22"
+rustls-pemfile = "2.0"
+
+# Hot config reload
+notify = { version = "6.1", default-features = false, features = ["macos_kqueue"] }
+
+# Distributed rate limiting (Redis)
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# OpenTelemetry tracing
+opentelemetry = "0.21"
+opentelemetry-otlp = { version = "0.14", features = ["tonic"] }
+opentelemetry_sdk = { version = "0.21", features = ["rt-tokio"] }
+tracing-opentelemetry = "0.22"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+toml = "0.8"
+
+# JWT authentication
+jsonwebtoken = "9.2"
+
+# Rate limiting
+governor = "0.6"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Metrics
+prometheus = "0.13"
+
+# Configuration
+config = "0.14"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Utilities
+uuid = { version = "1.6", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1.0"
+anyhow = "1.0"
+async-trait = "0.1"
+dashmap = "5.5"
+arc-swap = "1.6"
+bytes = "1.5"
+regex = "1.10"
+url = "2.5"
+base64 = "0.21"
+sha2 = "0.10"
+hmac = "0.12"
+num_cpus = "1.16"
+rand = "0.8"
+flate2 = "1.0"
+
+[dev-dependencies]
+criterion = "0.5"
+mockall = "0.12"
+tokio-test = "0.4"
+wiremock = "0.5"
+tempfile = "3.10"
+
+[[bench]]
+name = "proxy_benchmark"
+harness = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
